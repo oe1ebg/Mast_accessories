@@ -1,0 +1,8 @@
+*.FCBak
+__pycache__
+.venv
+*.log
+.DS_Store
+prints
+docs
+generated

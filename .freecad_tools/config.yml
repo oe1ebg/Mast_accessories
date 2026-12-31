@@ -1,0 +1,27 @@
+---
+# Export config for freecad_tools (https://github.com/ebirn/freecad_tools).
+export:
+  - name: MastAdapter_OE1EBG
+    source: MastAdapter.FCStd
+    body_source: config
+    bodies:
+      - body: MastAdapter
+        position: [45.5, 90, 14.6]
+    plate:
+      size: [180, 180]
+    output: prints/MastAdapter_OE1EBG.3mf
+    keep_stl: true
+    stl_output_dir: prints/stl
+
+  - name: MastFenceHolder
+    source: MastFenceHolder.FCStd
+    bodies:
+      - body: ClampAround
+        position: [0, 0, 0]
+      - body: ClampAround
+        position: [60, 0, 0]
+      - body: ClampAround
+        position: [120, 0, 0]
+    output: prints/MastClamp.3mf
+    keep_stl: true
+    stl_output_dir: prints/stl

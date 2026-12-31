@@ -1,0 +1,28 @@
+---
+name: Tagged Release
+
+"on":
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    uses: ebirn/freecad_tools/.github/workflows/reusable-publish-release.yml@v0.11.0
+    with:
+      config_path: .freecad_tools/config.yml
+      project_root: .
+      gui_session: run
+      dry_run: false
+      is_rolling_release: false
+      bundle_name: Mast_accessories
+      bundle_paths: >-
+        README.md LICENSE.txt Mast_Accessories_OE1EBG.FCStd MastAdapter.FCStd MastFenceHolder.FCStd
+      generated_paths: >-
+        prints
+      asset_paths: >-
+        prints/*.3mf
